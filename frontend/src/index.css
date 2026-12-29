@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "@fontsource-variable/mona-sans/wght.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/geist-mono";
+
+/*
+  Daylight is ink on paper. Under ultraviolet the room goes dark and marks glow.
+  Violet always means "a mark". Red always means "not allowed". Nothing else has a colour.
+  Serif is reserved for words that came out of a document; mono for codes and hashes.
+*/
+:root {
+  --canvas: #f3f3f5; --surface: #ffffff; --raised: #ffffff; --sunken: #ededf0; --paper: #ffffff;
+  --ink: #17161c; --body: #3b3944; --mute: #67646f; --line: #e5e4e9; --line-strong: #c4c2cb; --ghost: #dcdbe1;
+  --solid: #17161c; --solid-hover: #35333d; --on-solid: #ffffff; --bar: #17161c;
+  --mark: #4a2bf0; --mark-tint: #ebe7ff; --alert: #cc2e17; --alert-tint: #fdebe7; --allowed: #85828f;
+  --lift: 0 1px 2px rgb(23 22 28 / 0.06), 0 16px 40px -20px rgb(23 22 28 / 0.28);
+  --glow: none;
+  color-scheme: light;
+}
+[data-theme="uv"] {
+  --canvas: #08070d; --surface: #0f0d17; --raised: #181523; --sunken: #1d1a2a; --paper: #14111f;
+  --ink: #f4f2fb; --body: #c9c5d9; --mute: #928da8; --line: #231f33; --line-strong: #423c5c; --ghost: #2c273f;
+  --solid: #f4f2fb; --solid-hover: #d9d4ee; --on-solid: #0f0d17; --bar: #4b4467;
+  --mark: #ab9bff; --mark-tint: #251c55; --alert: #ff735c; --alert-tint: #3a1713; --allowed: #7d7896;
+  --lift: 0 0 0 1px #231f33, 0 24px 60px -24px #000;
+  --glow: drop-shadow(0 0 5px #7a5cff) drop-shadow(0 0 16px #5b38ff);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff; --color-canvas: var(--canvas); --color-surface: var(--surface); --color-raised: var(--raised); --color-sunken: var(--sunken);
+  --color-ink: var(--ink); --color-body: var(--body); --color-mute: var(--mute); --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-ghost: var(--ghost); --color-solid: var(--solid); --color-on-solid: var(--on-solid); --color-bar: var(--bar);
+  --color-mark: var(--mark); --color-mark-tint: var(--mark-tint); --color-alert: var(--alert); --color-alert-tint: var(--alert-tint);
+  --font-sans: "Mona Sans Variable", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-base: 0.9375rem; --text-lg: 1.0625rem; --text-xl: 1.3125rem; --text-2xl: 1.625rem; --text-3xl: 2.375rem;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { background: var(--canvas); color: var(--body); font-family: var(--font-sans); font-size: 16px; -webkit-font-smoothing: antialiased; }
+  body { font-size: var(--text-base); line-height: 1.5; }
+  h1, h2, h3 { color: var(--ink); font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; text-wrap: balance; }
+  h1 { font-size: var(--text-3xl); font-weight: 560; letter-spacing: -0.03em; word-spacing: 0.05em; line-height: 1.08; }
+  h2 { font-size: var(--text-lg); }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+  ::selection { background: var(--mark-tint); color: var(--ink); }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(8 7 13 / 0.42); backdrop-filter: blur(3px); }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; font-weight: 550; font-size: var(--text-sm); white-space: nowrap; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 140ms, box-shadow 140ms, transform 140ms var(--ease-settle); }
+  .btn:hover:not(:disabled) { background: var(--sunken); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; }
+  .btn-main { background: var(--solid); color: var(--on-solid); box-shadow: none; }
+  .btn-main:hover:not(:disabled) { background: var(--solid-hover); }
+  .field { width: 100%; min-height: 2.5rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 9px; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow 140ms; }
+  select.field { appearance: none; padding-right: 2.25rem; background-repeat: no-repeat; background-position: right 0.8rem center; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23858190' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E"); }
+  .field:focus { outline: none; box-shadow: inset 0 0 0 2px var(--ink); }
+  .field::placeholder { color: var(--mute); }
+  .label { display: block; margin-bottom: 0.4rem; font-weight: 550; font-size: var(--text-sm); color: var(--ink); }
+  .panel { background: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+  .sheet { background: var(--paper); border-radius: 3px; box-shadow: 0 0 0 1px var(--line), var(--lift); }
+  .link { color: var(--ink); font-weight: 550; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color 140ms; }
+  .link:hover { text-decoration-color: var(--ink); }
+  .code { font-family: var(--font-mono); font-size: 0.8em; letter-spacing: -0.02em; }
+  .bar { display: inline-block; height: 0.92em; min-width: 3.4em; background: var(--bar); border-radius: 2px; vertical-align: -0.1em; }
+}
+
+/* Invisible ink: present in daylight, seen only under the lamp. */
+.signature { display: block; fill: var(--mark); filter: var(--glow); }
+.invisible-ink { opacity: 0; transition: opacity 500ms 180ms; }
+[data-theme="uv"] .invisible-ink { opacity: 1; }
+.signature-in rect { transform-box: fill-box; transform-origin: bottom; animation: rise 420ms var(--ease-settle) backwards; }
+@keyframes rise { from { transform: scaleY(0); } }
+
+/* The registered page under the lamp: the scan is inverted and laid over dark paper. */
+[data-theme="uv"] .page-scan { filter: grayscale(1) invert(1) brightness(0.88); mix-blend-mode: screen; }
+.page-in { animation: appear 420ms 80ms backwards; }
+
+/* A trace, in order: the lamp passes over the message, the thread runs, the source lights up, the decision lands. */
+.sweep { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.sweep::after { content: ""; position: absolute; inset: 0; width: 38%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--mark) 26%, transparent), transparent); transform: translateX(-110%); animation: sweep 780ms cubic-bezier(0.5, 0, 0.3, 1) forwards; }
+@keyframes sweep { to { transform: translateX(370%); } }
+.thread { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 760ms cubic-bezier(0.6, 0, 0.15, 1) forwards; filter: var(--glow); }
+.thread-spark { fill: none; stroke-linecap: round; stroke-dasharray: 0.07 1.2; stroke-dashoffset: 0.07; animation: spark 900ms cubic-bezier(0.6, 0, 0.15, 1) forwards; }
+.thread-end { animation: pop 320ms var(--ease-settle) backwards; transform-box: fill-box; transform-origin: center; }
+.ignite { transform-box: fill-box; transform-origin: left; animation: ignite 460ms var(--ease-settle) backwards; }
+.land { animation: land 420ms var(--ease-settle) backwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes spark { to { stroke-dashoffset: -1.1; } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes ignite { from { transform: scaleX(0); opacity: 0; } }
+@keyframes land { from { transform: translateY(10px); opacity: 0; } }
+@keyframes appear { from { opacity: 0; } }
+
+.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(580px, 100vw); max-width: 100vw; }
+@media (min-width: 640px) { .drawer { margin: 10px 10px 10px auto; height: calc(100dvh - 20px); border-radius: 18px; } }
+.drawer[open] { animation: slide 360ms var(--ease-settle); }
+.modal[open] { animation: lift 280ms var(--ease-settle); }
+@keyframes slide { from { transform: translateX(60px); opacity: 0; } }
+@keyframes lift { from { transform: translateY(14px) scale(0.98); opacity: 0; } }
+.notice { animation: drop 420ms var(--ease-settle); }
+@keyframes drop { from { transform: translateY(-24px) scale(0.96); opacity: 0; } }
+.check-node { animation: seal 320ms var(--ease-settle) both; }
+@keyframes seal { from { transform: scale(0.4); background: var(--surface); } }
+
+/* Moving between screens is a quick dissolve; a document's page carries over from the list to the full view. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 170ms; }
+::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-settle); }
+
+/* Switching the lamp spreads the light outward from the switch. */
+.lamp-switch * { view-transition-name: none !important; }
+.lamp-switch::view-transition-old(root) { animation: none; }
+.lamp-switch::view-transition-new(root) { animation: spread 820ms cubic-bezier(0.6, 0, 0.1, 1); mix-blend-mode: normal; }
+@keyframes spread { from { clip-path: circle(0 at var(--lamp-x) var(--lamp-y)); } to { clip-path: circle(var(--lamp-r) at var(--lamp-x) var(--lamp-y)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1ms !important; animation-delay: 0ms !important; transition: none !important; }
+  .sweep, .thread-spark { display: none; }
+}

@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ghosttrace
+      POSTGRES_PASSWORD: ghosttrace
+      POSTGRES_DB: ghosttrace
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghosttrace"]
+      interval: 2s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://ghosttrace:ghosttrace@db:5432/ghosttrace
+      DEMO_MODE: "1"
+    restart: unless-stopped
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  db:
