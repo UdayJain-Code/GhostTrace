@@ -1,5 +1,9 @@
 # GhostTrace
 
+**Team Low_Cortisol · CodeSolstice Round 2 · Wildcard**
+
+[Final presentation (PDF)](docs/GhostTrace_pitch.pdf) · [Team roles and AI disclosure](CONTRIBUTIONS.md)
+
 [**Open the live demo ↗**](https://ghosttrace-fau8.onrender.com/) · [Architecture](#architecture) · [Results](#results) · [Run locally](#run-locally) · [Team](#team-contributions)
 
 [![CI](https://github.com/UdayJain-Code/GhostTrace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/UdayJain-Code/GhostTrace/actions/workflows/ci.yml)
@@ -212,14 +216,7 @@ Two choices differ from our Round 2 plan. File bytes live in a private database 
 | Team Low_Cortisol | Built the PDF marking and detection prototype, dashboard, connectors and validation cases. |
 | [Uday Jain](https://github.com/UdayJain-Code) | Configured the local Docker setup, published the repository, coordinated collaborator access and deployed the web service and PostgreSQL database on Render. |
 
-### Proposed Round 2 review assignments
-
-| Team member | Review focus | What to verify |
-| --- | --- | --- |
-| [@Ansh-Goyal01](https://github.com/Ansh-Goyal01) | Frontend and PDF interaction | Select the Jaipur line, toggle UV view and check the downloaded PDF. |
-| [@Rahul09-hash](https://github.com/Rahul09-hash) | Detection and sharing rules | Compare both destinations, remove the visible code and test a renamed file. |
-| [@shivansh-star](https://github.com/shivansh-star) | Validation and analyst workflow | Run all 14 checks and inspect the redacted incident report and audit history. |
-| [@UdayJain-Code](https://github.com/UdayJain-Code) | Deployment and integration | Check the public link, both demo accounts and the end-to-end walkthrough. |
+See [individual responsibilities and AI tools](CONTRIBUTIONS.md) for the full team breakdown.
 
 [Demo walkthrough and judge questions](docs/DEMO.md) · [Contributor history](https://github.com/UdayJain-Code/GhostTrace/graphs/contributors)
 
@@ -228,3 +225,4 @@ Two choices differ from our Round 2 plan. File bytes live in a private database 
 Detection uses fixed rules and runs no AI model. We used ChatGPT and Codex for the pitch, and Claude to help build this prototype and its documentation. ChatGPT also assisted with the README, deployment guidance and demo video editing.
 
 Fonts: Mona Sans, Newsreader and Geist Mono, all under the SIL Open Font License.
+
